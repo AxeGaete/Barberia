@@ -6,10 +6,6 @@ $esTrabajador = isset($_SESSION['trabajador']);
     <div class="hero-overlay"></div>
     <div class="container hero-content">
         <img src="<?= BASE_URL ?>public/img/logo-odin.png" alt="ODIN Barbershop" class="hero-logo-emblem">
-        <div class="hero-badge">
-            <i class="fa-solid fa-location-dot"></i>
-            <span>AV. LOPE DE VEGA 3406 • VILLA DEVOTO</span>
-        </div>
         <span class="script-accent">Bienvenidos a</span>
         <h1>ODIN<br><span>BARBERSHOP</span></h1>
         <p>Elegí tu profesional según lo que necesitás: <strong>Axel</strong> y <strong>Jonathan</strong> en barbería (corte & barba), o <strong>Agustina</strong> en coloración, mechas y permanentes. También podés combinar color o permanente con corte seguido. Reservá al instante sin registrarte.</p>

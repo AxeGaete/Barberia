@@ -17,10 +17,6 @@
         <div class="container nav-content">
             <a href="<?= BASE_URL ?><?= isset($_SESSION['trabajador']) ? 'agenda' : '' ?>" class="brand">
                 <img src="<?= BASE_URL ?>public/img/logo-odin.png" alt="ODIN Barbershop" class="nav-logo-img">
-                <div>
-                    <span class="brand-title">ODIN</span>
-                    <span class="brand-sub">BARBERSHOP • VILLA DEVOTO</span>
-                </div>
             </a>
 
             <nav class="nav-links">
