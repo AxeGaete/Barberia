@@ -26,6 +26,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
@@ -33,6 +34,9 @@ body {
     color: var(--text-main);
     font-family: var(--font-body);
     line-height: 1.6;
+    overflow-x: hidden;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .container {
@@ -47,8 +51,9 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(18, 18, 18, 0.94);
+    background: rgba(18, 18, 18, 0.95);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(216, 188, 126, 0.25);
     padding: 14px 0;
 }
@@ -57,6 +62,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
 }
 
 .brand {
@@ -65,6 +71,7 @@ body {
     gap: 12px;
     text-decoration: none;
     color: var(--text-main);
+    flex-shrink: 0;
 }
 
 .odin-crest {
@@ -123,6 +130,7 @@ body {
     font-weight: 700 !important;
     padding: 9px 18px;
     border-radius: 8px;
+    white-space: nowrap;
 }
 
 .nav-cta:hover {
@@ -134,6 +142,7 @@ body {
     padding: 8px 14px;
     border-radius: 8px;
     color: var(--gold) !important;
+    white-space: nowrap;
 }
 
 .user-pill {
@@ -261,14 +270,15 @@ body {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
 }
 
 .demo-box code {
     color: var(--gold);
-    background: rgba(0,0,0,0.35);
-    padding: 1px 6px;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 2px 6px;
     border-radius: 4px;
+    word-break: break-all;
 }
 
 /* HERO SECTION */
@@ -324,7 +334,7 @@ body {
 
 .hero h1 {
     font-family: var(--font-brand);
-    font-size: clamp(2.8rem, 6vw, 4.6rem);
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: 3px;
@@ -569,7 +579,6 @@ body {
     margin-bottom: 16px;
 }
 
-
 .barber-ring img {
     object-position: center 20%;
 }
@@ -615,12 +624,13 @@ body {
 .btn-select-barber {
     width: 100%;
     margin-top: auto;
-    padding: 11px;
+    padding: 12px;
     background: transparent;
     border: 1px solid var(--gold);
     color: var(--gold);
     border-radius: 8px;
     font-weight: 700;
+    font-size: 0.92rem;
     cursor: pointer;
     transition: all 0.2s;
 }
@@ -671,6 +681,7 @@ label {
     justify-content: center;
     width: 22px;
     height: 22px;
+    min-width: 22px;
     border-radius: 50%;
     background: var(--gold);
     color: #121212;
@@ -716,12 +727,14 @@ input:focus, select:focus {
 }
 
 .slot-btn {
-    padding: 10px 6px;
+    padding: 11px 6px;
+    min-height: 44px;
     background: var(--bg-card);
     border: 1px solid var(--border);
     color: var(--text-main);
     border-radius: 6px;
     font-weight: 700;
+    font-size: 0.92rem;
     cursor: pointer;
     transition: all 0.2s;
 }
@@ -785,6 +798,10 @@ input:focus, select:focus {
     color: var(--text-muted);
 }
 
+.ticket-row strong {
+    text-align: right;
+}
+
 .highlight-gold {
     color: var(--gold);
 }
@@ -810,6 +827,7 @@ input:focus, select:focus {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     padding-top: 16px;
     border-top: 1px dashed rgba(216, 188, 126, 0.35);
 }
@@ -1047,6 +1065,7 @@ input:focus, select:focus {
 .stat-icon {
     width: 48px;
     height: 48px;
+    min-width: 48px;
     border-radius: 10px;
     background: var(--gold-dim);
     color: var(--gold);
@@ -1083,6 +1102,7 @@ input:focus, select:focus {
     border: 1px solid var(--border);
     border-radius: 12px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -1103,12 +1123,14 @@ th {
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .badge-time {
     color: var(--gold);
     font-size: 0.85rem;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .mini-tag-sena {
@@ -1126,10 +1148,12 @@ th {
     color: #34d399;
     text-decoration: none;
     font-weight: 500;
+    white-space: nowrap;
 }
 
 .status-select {
-    padding: 6px 10px;
+    padding: 8px 10px;
+    min-width: 130px;
     font-size: 0.85rem;
     font-weight: 700;
 }
@@ -1142,7 +1166,8 @@ th {
 .btn-delete {
     color: var(--danger);
     font-size: 1rem;
-    padding: 6px;
+    padding: 8px;
+    display: inline-block;
 }
 
 .empty-row {
@@ -1181,7 +1206,7 @@ th {
     align-items: center;
     gap: 8px;
     margin-top: 16px;
-    padding: 8px 14px;
+    padding: 10px 16px;
     border: 1px solid var(--gold);
     border-radius: 8px;
     color: var(--gold);
@@ -1230,7 +1255,7 @@ th {
 .footer-bottom {
     border-top: 1px solid var(--border);
     text-align: center;
-    padding: 18px;
+    padding: 18px 16px 28px;
     color: var(--text-muted);
     font-size: 0.82rem;
 }
@@ -1258,24 +1283,6 @@ th {
     transform: scale(1.08);
 }
 
-@media (max-width: 900px) {
-    .booking-layout, .footer-grid, .policy-grid {
-        grid-template-columns: 1fr;
-    }
-    .ticket-card {
-        position: static;
-    }
-}
-
-@media (max-width: 640px) {
-    .form-row, .stats-grid {
-        grid-template-columns: 1fr;
-    }
-    .nav-links a:not(.nav-cta):not(.btn-admin) {
-        display: none;
-    }
-}
-
 /* OFFICIAL ODIN BARBERSHOP LOGO STYLES */
 .nav-logo-img {
     height: 46px;
@@ -1291,7 +1298,7 @@ th {
 
 .hero-logo-emblem {
     display: block;
-    width: clamp(160px, 24vw, 230px);
+    width: clamp(140px, 24vw, 230px);
     height: auto;
     margin-bottom: 18px;
     filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.85));
@@ -1358,9 +1365,9 @@ body, h1, h2, h3, h4, p, span, a, label, input, select, button {
 }
 
 .combo-toggle input[type="checkbox"] {
-    width: 19px;
-    height: 19px;
-    margin-top: 3px;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
     accent-color: var(--gold);
     cursor: pointer;
     flex-shrink: 0;
@@ -1445,4 +1452,290 @@ body, h1, h2, h3, h4, p, span, a, label, input, select, button {
     display: flex;
     align-items: center;
     gap: 6px;
+}
+
+/* =========================================================
+   RESPONSIVE: TABLET Y CELULARES
+   ========================================================= */
+@media (max-width: 900px) {
+    .booking-layout, .footer-grid, .policy-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-card {
+        position: static;
+    }
+
+    .hero {
+        min-height: auto;
+        background-position: center 25%;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(180deg, rgba(18,18,18,0.88) 0%, rgba(18,18,18,0.92) 60%, rgba(18,18,18,0.98) 100%);
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .section {
+        padding: 52px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .section-heading h2, .admin-header h1 {
+        font-size: 1.7rem;
+        letter-spacing: 1.5px;
+    }
+
+    /* Navbar móvil */
+    .navbar {
+        padding: 10px 0;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .nav-logo-img {
+        height: 36px;
+    }
+
+    .brand-title {
+        font-size: 1.2rem;
+        letter-spacing: 1.8px;
+    }
+
+    .brand-sub {
+        font-size: 0.54rem;
+        letter-spacing: 1.4px;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links > a:not(.nav-cta):not(.btn-admin) {
+        display: none;
+    }
+
+    .nav-cta {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+
+    .btn-admin {
+        padding: 7px 10px;
+        font-size: 0.78rem;
+    }
+
+    .user-pill {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        gap: 7px;
+    }
+
+    /* Hero móvil */
+    .hero-content {
+        padding: 36px 16px 44px;
+    }
+
+    .hero-logo-emblem {
+        width: 135px;
+        margin-bottom: 14px;
+    }
+
+    .hero-badge {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+        padding: 5px 12px;
+        margin-bottom: 12px;
+    }
+
+    .script-accent {
+        font-size: 0.82rem;
+        letter-spacing: 2.5px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+        margin-bottom: 14px;
+    }
+
+    .hero p {
+        font-size: 0.96rem;
+        margin-bottom: 24px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 32px;
+    }
+
+    .hero-actions .btn-gold,
+    .hero-actions .btn-ghost {
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 0.92rem;
+    }
+
+    .hero-metrics {
+        flex-wrap: wrap;
+        gap: 14px 20px;
+        padding-top: 18px;
+    }
+
+    .metric-divider {
+        display: none;
+    }
+
+    .metric strong {
+        font-size: 0.92rem;
+    }
+
+    /* Cards y Grids en 1 columna cómoda */
+    .barbers-grid,
+    .services-grid,
+    .form-row,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .barber-card {
+        padding: 24px 18px;
+    }
+
+    .barber-ring {
+        width: 126px;
+        height: 126px;
+    }
+
+    .service-card {
+        padding: 24px 18px;
+    }
+
+    /* Reserva y Ticket en móvil */
+    .booking-panel,
+    .ticket-card {
+        padding: 20px 16px;
+    }
+
+    /* 16px evita zoom automático en iOS/Android al tocar inputs */
+    input, select {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .slots-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .slot-btn {
+        padding: 11px 4px;
+        font-size: 0.9rem;
+    }
+
+    .ticket-footer strong {
+        font-size: 1.5rem;
+    }
+
+    .combo-box {
+        padding: 14px;
+    }
+
+    /* Señas y Ubicación */
+    .gold-frame-card {
+        padding: 24px 18px;
+    }
+
+    .gold-frame-card h3 {
+        font-size: 1.35rem;
+    }
+
+    .gold-frame-card .btn-outline-gold {
+        width: 100%;
+    }
+
+    /* Auth y Agenda del Equipo */
+    .auth-section {
+        padding: 32px 0;
+    }
+
+    .auth-card {
+        padding: 26px 18px;
+    }
+
+    .admin-title-wrap {
+        gap: 12px;
+    }
+
+    .admin-logo-img {
+        height: 44px;
+    }
+
+    .admin-controls,
+    .filter-form {
+        width: 100%;
+    }
+
+    .filter-form input[type="date"] {
+        flex: 1;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card strong {
+        font-size: 1.45rem;
+    }
+
+    th, td {
+        padding: 12px;
+        font-size: 0.85rem;
+    }
+
+    /* Footer y WhatsApp flotante */
+    .footer {
+        padding-top: 40px;
+    }
+
+    .footer-grid {
+        gap: 26px;
+        padding-bottom: 28px;
+    }
+
+    .footer-bottom {
+        padding-bottom: 76px;
+    }
+
+    .floating-wa {
+        width: 50px;
+        height: 50px;
+        bottom: 16px;
+        right: 16px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .brand-sub {
+        display: none;
+    }
+
+    .nav-cta,
+    .btn-admin {
+        padding: 7px 9px;
+        font-size: 0.74rem;
+    }
 }
