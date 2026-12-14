@@ -19,8 +19,22 @@ class Database {
                 PDO::ATTR_EMULATE_PREPARES   => false,
             ];
 
-            if ($useSsl === '1' && defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
-                $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+            if ($useSsl === '1') {
+                $caCandidates = [
+                    openssl_get_cert_locations()['default_cert_file'] ?? '',
+                    '/etc/ssl/certs/ca-certificates.crt',
+                    '/etc/pki/tls/certs/ca-bundle.crt',
+                    '/etc/ssl/cert.pem',
+                ];
+                foreach ($caCandidates as $caPath) {
+                    if ($caPath !== '' && file_exists($caPath) && defined('PDO::MYSQL_ATTR_SSL_CA')) {
+                        $options[PDO::MYSQL_ATTR_SSL_CA] = $caPath;
+                        break;
+                    }
+                }
+                if (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
+                    $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+                }
             }
 
             $esLocal = ($host === 'localhost' || $host === '127.0.0.1');
