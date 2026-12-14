@@ -942,13 +942,7 @@ input:focus, select:focus {
     font-size: 0.85rem;
 }
 
-/* POLÍTICA DE SEÑAS Y UBICACIÓN */
-.policy-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-}
-
+/* POLÍTICA DE SEÑAS (DESPLEGABLE, INICIA CERRADA) */
 .gold-frame-card {
     position: relative;
     background: var(--bg-card);
@@ -975,6 +969,65 @@ input:focus, select:focus {
     margin-bottom: 18px;
 }
 
+.policy-accordion {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+}
+
+.policy-summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 34px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.policy-summary::-webkit-details-marker {
+    display: none;
+}
+
+.policy-summary-text h3 {
+    margin-bottom: 0;
+}
+
+.policy-toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid rgba(216, 188, 126, 0.45);
+    border-radius: 50px;
+    background: rgba(216, 188, 126, 0.08);
+    color: var(--gold);
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.policy-summary:hover .policy-toggle-pill {
+    background: var(--gold);
+    color: #121212;
+}
+
+.policy-toggle-pill i {
+    transition: transform 0.25s ease;
+}
+
+.policy-accordion[open] .policy-toggle-pill i {
+    transform: rotate(180deg);
+}
+
+.policy-accordion-body {
+    padding: 22px 34px 32px;
+    border-top: 1px dashed rgba(216, 188, 126, 0.3);
+}
+
 .policy-list {
     list-style: none;
     display: flex;
@@ -994,21 +1047,6 @@ input:focus, select:focus {
 .policy-list i {
     color: var(--gold);
     margin-top: 4px;
-}
-
-.info-block {
-    margin-bottom: 16px;
-}
-
-.info-block strong {
-    display: block;
-    color: var(--gold);
-    font-size: 0.92rem;
-}
-
-.info-block p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
 }
 
 /* ADMIN DASHBOARD */
@@ -1458,7 +1496,7 @@ body, h1, h2, h3, h4, p, span, a, label, input, select, button {
    RESPONSIVE: TABLET Y CELULARES
    ========================================================= */
 @media (max-width: 900px) {
-    .booking-layout, .footer-grid, .policy-grid {
+    .booking-layout, .footer-grid {
         grid-template-columns: 1fr;
     }
 
@@ -1653,16 +1691,21 @@ body, h1, h2, h3, h4, p, span, a, label, input, select, button {
         padding: 14px;
     }
 
-    /* Señas y Ubicación */
-    .gold-frame-card {
-        padding: 24px 18px;
-    }
-
+    /* Señas desplegable en móvil */
     .gold-frame-card h3 {
         font-size: 1.35rem;
     }
 
-    .gold-frame-card .btn-outline-gold {
+    .policy-summary {
+        padding: 22px 18px;
+        flex-wrap: wrap;
+    }
+
+    .policy-accordion-body {
+        padding: 18px 18px 24px;
+    }
+
+    .policy-accordion-body .btn-outline-gold {
         width: 100%;
     }
 
