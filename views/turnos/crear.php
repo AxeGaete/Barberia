@@ -54,23 +54,31 @@ $esTrabajador = isset($_SESSION['trabajador']);
         </div>
 
         <div class="barbers-grid">
-            <?php foreach ($barberos as$b): 
-                $nombreBarbero = ((int)$b['id'] === 2) ? 'Jonathan' : (((int)$b['id'] === 3) ? 'Agustina' :$b['nombre']);
-                $fotoBarbero =$b['foto_url'];
-                if ((int)$b['id'] === 1 && file_exists(__DIR__ . '/../../public/img/axel.jpg')) {$fotoBarbero = BASE_URL . 'public/img/axel.jpg';
-                } elseif ((int)$b['id'] === 2 && file_exists(__DIR__ . '/../../public/img/jonathan.jpg')) {$fotoBarbero = BASE_URL . 'public/img/jonathan.jpg';
-                } elseif ((int)$b['id'] === 3 && file_exists(__DIR__ . '/../../public/img/agustina.jpg')) {$fotoBarbero = BASE_URL . 'public/img/agustina.jpg';
+            <?php foreach ($barberos as $b): 
+                $nombreBarbero = ((int)$b['id'] === 2) ? 'Jonathan' : (((int)$b['id'] === 3) ? 'Agustina' : $b['nombre']);
+                $fotoBarbero = $b['foto_url'];
+                if ((int)$b['id'] === 1 && file_exists(__DIR__ . '/../../public/img/axel.jpg')) {
+                    $fotoBarbero = BASE_URL . 'public/img/axel.jpg';
+                } elseif ((int)$b['id'] === 2 && file_exists(__DIR__ . '/../../public/img/jonathan.jpg')) {
+                    $fotoBarbero = BASE_URL . 'public/img/jonathan.jpg';
+                } elseif ((int)$b['id'] === 3 && file_exists(__DIR__ . '/../../public/img/agustina.jpg')) {
+                    $fotoBarbero = BASE_URL . 'public/img/agustina.jpg';
                 } elseif (!preg_match('#^https?://#i', $fotoBarbero)) {
                     $fotoBarbero = BASE_URL . ltrim($fotoBarbero, '/');
                 }
 
-                $igUrl = '';$igLabel = '';
+                $igUrl = '';
+                $igLabel = '';
                 if ((int)$b['id'] === 2) {
-                    $igUrl = 'https://www.instagram.com/p/DeflDcCi1HJdeB23eiwWgDsWvhG_DSzYJIp6-00/';$igLabel = '@jonathan__ayala';
+                    $igUrl = 'https://www.instagram.com/p/DeflDcCi1HJdeB23eiwWgDsWvhG_DSzYJIp6-00/';
+                    $igLabel = '@jonathan__ayala';
                 } elseif ((int)$b['id'] === 3) {
-                    $igUrl = 'https://www.instagram.com/denettestilista/';$igLabel = '@denettestilista';
+                    $igUrl = 'https://www.instagram.com/denettestilista/';
+                    $igLabel = '@denettestilista';
                 } elseif (!empty($b['instagram'])) {
-                    if (preg_match('#^https?://#i', $b['instagram'])) {$igUrl = $b['instagram'];$igLabel = 'Instagram';
+                    if (preg_match('#^https?://#i', $b['instagram'])) {
+                        $igUrl = $b['instagram'];
+                        $igLabel = 'Instagram';
                     } else {
                         $igUrl = 'https://www.instagram.com/' . ltrim($b['instagram'], '@') . '/';
                         $igLabel = '@' . ltrim($b['instagram'], '@');
@@ -136,8 +144,8 @@ $esTrabajador = isset($_SESSION['trabajador']);
                             <label for="barbero_id"><span class="step-num">1</span> Profesional</label>
                             <select name="barbero_id" id="barbero_id" required>
                                 <option value="">-- Elegí tu profesional --</option>
-                                <?php foreach ($barberos as$b): 
-                                    $nombreOpt = ((int)$b['id'] === 2) ? 'Jonathan' : (((int)$b['id'] === 3) ? 'Agustina' :$b['nombre']);
+                                <?php foreach ($barberos as $b): 
+                                    $nombreOpt = ((int)$b['id'] === 2) ? 'Jonathan' : (((int)$b['id'] === 3) ? 'Agustina' : $b['nombre']);
                                 ?>
                                     <option value="<?= $b['id'] ?>" 
                                             data-nombre="<?= htmlspecialchars($nombreOpt) ?>"
@@ -175,9 +183,9 @@ $esTrabajador = isset($_SESSION['trabajador']);
                                     <label for="corte_barbero_id"><i class="fa-solid fa-user-check"></i> Barbero para el corte</label>
                                     <select name="corte_barbero_id" id="corte_barbero_id">
                                         <option value="">-- Elegí quién te corta --</option>
-                                        <?php foreach ($barberos as$b): 
+                                        <?php foreach ($barberos as $b): 
                                             if ((int)$b['id'] === 3) continue;
-                                            $nombreBarber = ((int)$b['id'] === 2) ? 'Jonathan' :$b['nombre'];
+                                            $nombreBarber = ((int)$b['id'] === 2) ? 'Jonathan' : $b['nombre'];
                                         ?>
                                             <option value="<?= $b['id'] ?>" data-nombre="<?= htmlspecialchars($nombreBarber) ?>">
                                                 <?= htmlspecialchars($nombreBarber) ?> (<?= htmlspecialchars($b['especialidad']) ?>)
@@ -316,8 +324,8 @@ $esTrabajador = isset($_SESSION['trabajador']);
                 BASE_URL . 'public/img/servicio-mechas.jpg',
                 BASE_URL . 'public/img/servicio-permanente.jpg'
             ];
-            foreach ($servicios as $idx =>$s): 
-                $img =$imagenesServicios[$idx \% count($imagenesServicios)];
+            foreach ($servicios as $idx => $s): 
+                $img = $imagenesServicios[$idx % count($imagenesServicios)];
             ?>
                 <div class="service-card <?= $s['destacado'] ? 'featured' : '' ?>">
                     <?php if ($s['requiere_sena']): ?>
